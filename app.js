@@ -72,16 +72,16 @@ const bag = {
 
 /* ---------- shared chrome: header, menu, bag, footer ---------- */
 const ICON = {
-  // T, then A and M as one zigzag line. Same drawing as assets/tam-mark.svg, in currentColor.
-  mark: '<svg class="mark" viewBox="0 0 174 100" aria-hidden="true"><clipPath id="mark-clip"><rect width="174" height="100"/></clipPath><g clip-path="url(#mark-clip)" fill="none" stroke="currentColor"><path d="M1 6.5H45M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g></svg>',
+  // The T's bar runs into the A's peak, and the same line zigzags on through A and M. Same drawing as assets/tam-mark.svg, in currentColor.
+  mark: '<svg class="mark" viewBox="0 0 174 100" aria-hidden="true"><clipPath id="mark-clip"><rect width="174" height="100"/></clipPath><g clip-path="url(#mark-clip)" fill="none" stroke="currentColor"><path d="M1 6.5H68.3L87 100 107 0 127 58 147 0 171 120M23 0V120M67 0 43 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g></svg>',
   menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   theme: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>',
 };
 
 // The woven label in the footer. Complete as drawn; initLabel() hides the stitching and sews it back in.
-// one path per stroke, in the order they are sewn: the T's bar and stem, the A-M zigzag, the A's crossbar
-const TBAR = 'M1 6.5H45', STEM = 'M23 0V100', ZIG = 'M43 120 67 0 87 100 107 0 127 58 147 0 171 120', ABAR = 'M59 68H75', BORDER = 'M38 24H362V226H38Z';
+// one path per stroke, in the order they are sewn: the long line (T's bar, on into A and M), the T's stem, the A's left leg, its crossbar
+const ZIG = 'M1 6.5H68.3L87 100 107 0 127 58 147 0 171 120', STEM = 'M23 13V100', LEG = 'M67 0 43 120', ABAR = 'M59 68H75', BORDER = 'M38 24H362V226H38Z';
 const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" aria-label="Woven label reading The Artist Merchant">
   <defs>
     <pattern id="label-weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="weave" y2="4"/></pattern>
@@ -92,9 +92,9 @@ const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" ar
     <mask id="label-mask-border" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="250">
       <path id="label-m-border" d="${BORDER}" fill="none" stroke="#fff" stroke-width="8" pathLength="1" stroke-dasharray="1 2"/></mask>
     <mask id="label-mask-logo" maskUnits="userSpaceOnUse" x="-10" y="-10" width="194" height="140">
-      <path id="label-m-tbar" d="${TBAR}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
-      <path id="label-m-stem" d="${STEM}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
       <path id="label-m-zig" d="${ZIG}" fill="none" stroke="#fff" stroke-width="13" stroke-miterlimit="12" pathLength="1" stroke-dasharray="1 2"/>
+      <path id="label-m-stem" d="${STEM}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
+      <path id="label-m-leg" d="${LEG}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
       <path id="label-m-abar" d="${ABAR}" fill="none" stroke="#fff" stroke-width="7" pathLength="1" stroke-dasharray="1 2"/></mask>
   </defs>
   <rect class="cloth" x="10" y="10" width="380" height="230" rx="3"/>
@@ -102,9 +102,9 @@ const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" ar
   <rect class="fold" x="10" y="10" width="16" height="230"/><rect class="fold" x="374" y="10" width="16" height="230"/>
   <g mask="url(#label-mask-border)"><path id="label-border" class="t-line" d="${BORDER}" fill="none" stroke-width="2.2" stroke-dasharray="7 4.5" stroke-linecap="round"/></g>
   <g transform="translate(104.5 50) scale(1.1)"><g clip-path="url(#label-flat)"><g mask="url(#label-mask-logo)">
-    <path id="label-tbar" d="${TBAR}" fill="none" stroke="url(#label-satin-v)" stroke-width="13"/>
-    <path id="label-stem" d="${STEM}" fill="none" stroke="url(#label-satin-h)" stroke-width="13"/>
     <path id="label-zig" d="${ZIG}" fill="none" stroke="url(#label-satin-h)" stroke-width="13" stroke-miterlimit="12"/>
+    <path id="label-stem" d="${STEM}" fill="none" stroke="url(#label-satin-h)" stroke-width="13"/>
+    <path id="label-leg" d="${LEG}" fill="none" stroke="url(#label-satin-h)" stroke-width="13"/>
     <path id="label-abar" d="${ABAR}" fill="none" stroke="url(#label-satin-v)" stroke-width="7"/>
   </g></g></g>
   <text id="label-text" x="200" y="204" text-anchor="middle" fill="url(#label-satin-v)" clip-path="url(#label-text-clip)">The Artist Merchant</text>
@@ -124,11 +124,11 @@ function initLabel() {
   // [starts ms, ends ms, draw(progress 0..1) -> where the needle is]
   const steps = [
     [0, 1300, p => { sew('#label-m-border', p); return at('#label-border', p); }],
-    [1500, 1850, p => { sew('#label-m-tbar', p); return at('#label-tbar', p, LOGO); }],
-    [1950, 2450, p => { sew('#label-m-stem', p); return at('#label-stem', p, LOGO); }],
-    [2600, 4500, p => { sew('#label-m-zig', p); return at('#label-zig', p, LOGO); }],
-    [4600, 4900, p => { sew('#label-m-abar', p); return at('#label-abar', p, LOGO); }],
-    [5050, 5950, p => { textRect.setAttribute('x', tb.x - 1); textRect.setAttribute('width', (tb.width + 2) * p); return [tb.x + tb.width * p, 205]; }],
+    [1500, 3850, p => { sew('#label-m-zig', p); return at('#label-zig', p, LOGO); }],
+    [3950, 4350, p => { sew('#label-m-stem', p); return at('#label-stem', p, LOGO); }],
+    [4450, 4900, p => { sew('#label-m-leg', p); return at('#label-leg', p, LOGO); }],
+    [5000, 5250, p => { sew('#label-m-abar', p); return at('#label-abar', p, LOGO); }],
+    [5350, 6100, p => { textRect.setAttribute('x', tb.x - 1); textRect.setAttribute('width', (tb.width + 2) * p); return [tb.x + tb.width * p, 205]; }],
   ];
   const END = 6300;
 
