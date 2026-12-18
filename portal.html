@@ -125,7 +125,7 @@
 
 <script type="module">
 // The portal talks to the back end in worker/. Its address goes here after the Worker is deployed.
-const DEPLOYED_API = '';
+const DEPLOYED_API = 'https://tam-portal.cahootsdigital.workers.dev';
 const local = new URLSearchParams(location.search).get('api'); // local testing only: never accept another host from a link
 const API = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(local || '') ? local : DEPLOYED_API;
 
