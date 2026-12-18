@@ -27,6 +27,25 @@
   color-scheme: light;
 }
 
+/* Tulum = a plaster wall in late sun, with palm shadow falling across the wall and the clothes. */
+[data-theme="tulum"] {
+  --ground: #e6d6bc;
+  --ink: #17261f;
+  --muted: #5d5a48;
+  --line: #cbb898;
+  --dot: #b5361f;
+  --pool: rgb(255 246 226 / .6);
+  --float: drop-shadow(0 28px 26px rgb(74 48 22 / .26));
+  color-scheme: light;
+}
+[data-theme="tulum"] body::after {
+  content: ""; position: fixed; inset: -6vmax; z-index: 60; pointer-events: none;
+  background: url(assets/palm-shadow.svg) center / cover no-repeat;
+  mix-blend-mode: multiply; opacity: .2;
+  transform-origin: 100% 0; animation: sway 11s ease-in-out infinite alternate;
+}
+@keyframes sway { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg) translate(1.2vmax, .4vmax); } }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body {
@@ -80,6 +99,10 @@ h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
 .header-tools { display: flex; justify-content: flex-end; align-items: center; gap: .25rem; }
 .bag-btn { background: none; border: 0; padding: .6rem; font-weight: 500; }
 .bag-btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tulum-btn { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; background: none; border: 0; padding: .6rem; font-weight: 500; }
+.tulum-btn:hover span, .tulum-btn[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: .2em; }
+.tulum-btn[aria-pressed="true"] circle { fill: currentColor; }
+@media (max-width: 40rem) { .tulum-btn span { display: none; } }
 
 /* ---------- drawers ---------- */
 .drawer {

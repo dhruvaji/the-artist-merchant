@@ -40,6 +40,7 @@ const ICON = {
   mark: '<svg class="mark" viewBox="0 0 174 100" aria-hidden="true"><clipPath id="mark-clip"><rect width="174" height="100"/></clipPath><g clip-path="url(#mark-clip)" fill="none" stroke="currentColor"><path d="M1 6.5H68.3L87 100 107 0 127 58 147 0 171 120M23 0V120M67 0 43 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g></svg>',
   menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.5v2.75M12 18.75v2.75M2.5 12h2.75M18.75 12h2.75M5.3 5.3l1.95 1.95M16.75 16.75l1.95 1.95M18.7 5.3l-1.95 1.95M7.25 16.75 5.3 18.7"/></svg>',
   theme: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>',
 };
 
@@ -132,6 +133,7 @@ function mountChrome() {
       <button class="icon-btn" id="menu-open" aria-label="Open menu">${ICON.menu}</button>
       <a class="wordmark" href="index.html" aria-label="The Artist Merchant, home">${ICON.mark}<span>The Artist Merchant</span></a>
       <div class="header-tools">
+        <button class="tulum-btn" id="tulum-toggle" aria-pressed="false" aria-label="Tulum version">${ICON.sun}<span>Tulum</span></button>
         <button class="icon-btn" id="theme-toggle"></button>
         <button class="bag-btn" id="bag-open">Bag <span id="bag-count"></span></button>
       </div>
@@ -175,23 +177,32 @@ function mountChrome() {
     if (e.target.closest('#checkout')) $('#checkout-note').hidden = false;
   });
 
-  const toggle = $('#theme-toggle');
+  // Three looks: dark, light and Tulum. Tulum has its own switch and remembers which of the other two to go back to.
+  const toggle = $('#theme-toggle'), tulum = $('#tulum-toggle');
+  if (root.dataset.theme !== 'tulum') localStorage.setItem('tam-base', root.dataset.theme);
+  const base = () => localStorage.getItem('tam-base') === 'light' ? 'light' : 'dark';
+  const other = () => root.dataset.theme === 'tulum' ? base() : root.dataset.theme === 'light' ? 'dark' : 'light';
   const paintToggle = () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     toggle.innerHTML = ICON.theme;
-    toggle.setAttribute('aria-label', `Switch to ${next} theme`);
+    toggle.setAttribute('aria-label', `Switch to ${other()} theme`);
+    tulum.setAttribute('aria-pressed', root.dataset.theme === 'tulum');
   };
-  const setTheme = t => { root.dataset.theme = t; localStorage.setItem('tam-theme', t); paintToggle(); };
+  const setTheme = t => {
+    root.dataset.theme = t; localStorage.setItem('tam-theme', t);
+    if (t !== 'tulum') localStorage.setItem('tam-base', t);
+    paintToggle();
+  };
   paintToggle();
-  toggle.onclick = () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  toggle.onclick = () => wipeTo(toggle, other());
+  tulum.onclick = () => wipeTo(tulum, root.dataset.theme === 'tulum' ? base() : 'tulum');
+  function wipeTo(btn, next) {
     if (!document.startViewTransition || reduceMotion) return setTheme(next);
-    const r = toggle.getBoundingClientRect();
+    const r = btn.getBoundingClientRect();
     root.style.setProperty('--tx', r.left + r.width / 2 + 'px');
     root.style.setProperty('--ty', r.top + r.height / 2 + 'px');
     root.classList.add('theming'); // new theme wipes out from the toggle
     document.startViewTransition(() => setTheme(next)).finished.catch(() => {}).finally(() => root.classList.remove('theming'));
-  };
+  }
 
   renderBag();
 }
