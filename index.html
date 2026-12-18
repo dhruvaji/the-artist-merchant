@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Artist Merchant Attire | Vintage clothing, one of each</title>
+  <meta name="description" content="Vintage clothing from the 1940s to the 1990s. Bought one piece at a time, mended, measured flat and graded honestly.">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('ama-theme') || 'dark';</script>
+  <link rel="icon" href="assets/ama-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="main">
+    <section class="hero" aria-label="On the rail now">
+      <div class="stage" id="stage">
+        <h1 class="hero-title"><span><span>One of each.</span></span><span><span>Then it's gone.</span></span></h1>
+        <div class="orbit-floor" aria-hidden="true"></div>
+      </div>
+      <div class="hero-foot">
+        <p class="orbit-cap" id="orbit-cap"></p>
+        <div class="orbit-controls">
+          <span class="meta drag-hint">Drag to turn the rail</span>
+          <button class="icon-btn ring-btn" id="orbit-prev" aria-label="Previous piece"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+          <button class="icon-btn ring-btn" id="orbit-next" aria-label="Next piece"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <p>We buy vintage clothing one piece at a time, from the 1940s to the 1990s. Each piece is cleaned, mended where it needs it, measured flat and graded honestly. When it sells, it moves to the archive and something new takes its place.</p>
+    </section>
+
+    <section class="rail" id="rail">
+      <div class="rail-head">
+        <h2>On the rail</h2>
+        <p class="meta" id="rail-count" aria-live="polite"></p>
+      </div>
+      <div class="chips" id="rail-filters" role="group" aria-label="Filter pieces"></div>
+      <div class="grid" id="rail-grid"></div>
+    </section>
+
+    <section class="film" aria-label="From the mending table">
+      <video id="film" muted loop playsinline preload="none" poster="assets/mending.webp" src="assets/mending.mp4"></video>
+      <div class="film-text">
+        <h2>Mended by hand before it's listed</h2>
+        <p>Every repair we make is named on the piece's page.</p>
+      </div>
+      <button class="film-toggle" id="film-toggle"></button>
+    </section>
+
+    <section class="grading" id="grading">
+      <div class="grading-head">
+        <h2>How we grade</h2>
+        <p>Vintage has lived a life already. We say exactly how much, so nothing in the parcel is a surprise.</p>
+      </div>
+      <dl class="grades">
+        <div><dt>Deadstock</dt><dd>Never worn. Often still carries its original tags.</dd></div>
+        <div><dt>Excellent</dt><dd>Worn lightly. No repairs, and no flaws you would find without looking for them.</dd></div>
+        <div><dt>Very good</dt><dd>Clear signs of a life before yours: fades, softened edges, perhaps one tidy repair. Every one is named in the listing.</dd></div>
+        <div><dt>Worn in</dt><dd>Heavy wear that we think improves the piece. Mended where needed and sound to wear every day.</dd></div>
+      </dl>
+    </section>
+
+    <section class="list" id="list">
+      <h2>New pieces go up Thursdays at 18:00 CET</h2>
+      <p>The list sees them an hour earlier. One email a week, nothing else.</p>
+      <form id="list-form">
+        <label class="vh" for="list-email">Email address</label>
+        <input id="list-email" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="btn">Join the list</button>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
