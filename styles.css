@@ -173,6 +173,11 @@ h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 
+.dept { margin-top: clamp(1.5rem, 4vw, 3rem); scroll-margin-top: 1rem; }
+.dept + .dept { margin-top: clamp(4rem, 9vw, 8rem); }
+.dept[hidden] { display: none; }
+.dept-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.dept-head h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); }
 .card { display: grid; align-content: start; gap: .15rem; text-decoration: none; min-width: 0; }   /* min-width: a long name must not widen its column */
 .card-img {

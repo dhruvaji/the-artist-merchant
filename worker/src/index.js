@@ -7,14 +7,16 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 export const CATS = ['outerwear', 'denim', 'shirts', 'knitwear', 'footwear'];
+export const DEPTS = ['womens', 'mens'];
 export const GRADES = ['Deadstock', 'Excellent', 'Very good', 'Worn in'];
 const MAX_PHOTO_B64 = 2_800_000; // about 2 MB of image
 
 const DRAFT_SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['name', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note', 'check'],
+  required: ['name', 'dept', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note', 'check'],
   properties: {
     name: { type: 'string', description: 'Plain listing name in sentence case, six words or fewer. Lead with the maker only if a brand label is clearly legible.' },
+    dept: { type: 'string', enum: DEPTS, description: 'Whether the piece was made as womenswear or menswear, judged from the label, the sizing system, the cut and which side the buttons are on.' },
     cat: { type: 'string', enum: CATS },
     era: { type: 'string', description: 'Decade, like "1970s". Empty if there is no evidence.' },
     origin: { type: 'string', description: 'Country the piece was made in, as the label states it. Empty if not shown.' },
@@ -34,6 +36,7 @@ Read tags and labels exactly as printed. Never guess a brand, size or fabric tha
 Date the piece by decade from the evidence in the photos: label design and typography, care-label conventions, union labels, registration numbers, country-of-origin wording, zips and hardware. This is an estimate, so always add a "check" line naming the evidence you used.
 Grades: Deadstock is never worn, often with original tags. Excellent is worn lightly with no repairs. Very good shows clear signs of wear such as fades or one tidy repair. Worn in is heavy wear that suits the piece. Grade from what the photos show, and say in "check" that the seller should confirm it in hand.
 Write the condition note the way the shop does, for example: "Strong fades at the elbows and along the seams. Collar edge lightly frayed."
+Say whether the piece was made as womenswear or menswear. When that is a judgement and not stated on a label, add a "check" line saying so.
 You cannot measure the garment or price it. Leave both to the seller.`;
 
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } });
@@ -60,6 +63,7 @@ const text = (v, max, name, required = true) => {
 
 export function cleanPiece(p) {
   if (!p || typeof p !== 'object') throw new Bad('No piece was sent.');
+  if (!DEPTS.includes(p.dept)) throw new Bad("Pick women's or men's.");
   if (!CATS.includes(p.cat)) throw new Bad('Pick a category.');
   if (!GRADES.includes(p.grade)) throw new Bad('Pick a condition grade.');
   if (!Number.isInteger(p.price) || p.price < 1 || p.price > 100000) throw new Bad('Price must be a whole number of euros.');
@@ -69,7 +73,7 @@ export function cleanPiece(p) {
     measures[text(k, 30, 'Measurement name')] = Math.round(v * 10) / 10;
   }
   return {
-    name: text(p.name, 80, 'Name'), cat: p.cat, era: text(p.era, 20, 'Era'), origin: text(p.origin, 40, 'Origin'), price: p.price,
+    name: text(p.name, 80, 'Name'), cat: p.cat, dept: p.dept, era: text(p.era, 20, 'Era'), origin: text(p.origin, 40, 'Origin'), price: p.price,
     fits: text(p.fits, 20, 'Fits'), tagged: text(p.tagged, 20, 'Size on tag', false) || 'None', grade: p.grade, ...(p.hero === true ? { hero: true } : {}),
     note: text(p.note, 400, 'Condition note'), material: text(p.material, 120, 'Material'), measures, pairs: [],
   };
@@ -81,8 +85,8 @@ export function addPiece(list, piece) { // gives the piece a unique slug and the
   let slug = slugify(piece.name);
   for (let n = 2; list.some(p => p.slug === slug); n++) slug = `${slugify(piece.name)}-${n}`;
   const next = Math.max(0, ...list.map(p => +String(p.lot).replace(/\D/g, '') || 0)) + 1;
-  const { name, cat, era, origin, price, ...rest } = piece;
-  return { slug, name, cat, era, origin, price, lot: 'TAM-' + String(next).padStart(4, '0'), ...rest };
+  const { name, cat, dept, era, origin, price, ...rest } = piece;
+  return { slug, name, cat, dept, era, origin, price, lot: 'TAM-' + String(next).padStart(4, '0'), ...rest };
 }
 
 function photoKind(b64) { // the first bytes say what the file really is

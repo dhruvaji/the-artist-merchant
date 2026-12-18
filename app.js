@@ -2,6 +2,7 @@
 
 // PIECES lives in pieces.js (loaded before this file) so the portal can add pieces without touching code.
 
+const DEPTS = [['womens', "Women's"], ['mens', "Men's"]];
 const CATS = [
   ['all', 'All pieces'], ['outerwear', 'Outerwear'], ['denim', 'Denim'], ['shirts', 'Shirts'],
   ['knitwear', 'Knitwear'], ['footwear', 'Footwear'], ['sold', 'Sold archive'],
@@ -138,6 +139,7 @@ function mountChrome() {
     <dialog class="drawer" id="menu" aria-label="Menu">
       <button class="icon-btn drawer-close" data-close aria-label="Close menu">${ICON.close}</button>
       <nav><ul class="menu-list">
+        ${DEPTS.map(([k, label]) => `<li><a href="index.html#${k}">${label}</a></li>`).join('')}
         ${CATS.map(([k, label]) => `<li><a href="index.html?c=${k}#rail">${label}</a></li>`).join('')}
       </ul></nav>
       <ul class="menu-minor">
@@ -162,7 +164,7 @@ function mountChrome() {
     </footer>`);
 
   for (const d of document.querySelectorAll('dialog')) {
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close], a')) d.close(); });
   }
   $('#menu-open').onclick = () => $('#menu').showModal();
   $('#bag-open').onclick = () => $('#bag').showModal();
@@ -322,7 +324,7 @@ function initOrbit() {
 
 /* ---------- home: the rail (grid + filters) ---------- */
 function initRail() {
-  const grid = $('#rail-grid'), filters = $('#rail-filters'), count = $('#rail-count');
+  const filters = $('#rail-filters'), count = $('#rail-count');
   let cat = new URLSearchParams(location.search).get('c');
   if (!CATS.some(([k]) => k === cat)) cat = 'all';
 
@@ -331,10 +333,15 @@ function initRail() {
   function paint() {
     const list = inCat(cat);
     for (const b of filters.children) b.setAttribute('aria-pressed', b.dataset.cat === cat);
-    grid.innerHTML = list.map((p, i) => card(p, cat === 'all' && i === 0)).join('');
     const open = list.filter(p => !p.sold).length;
     count.textContent = cat === 'sold' ? `${list.length} pieces sold` : `${open} available${list.length - open ? `, ${list.length - open} sold` : ''}`;
-    for (const c of grid.children) tilt(c, $('img', c));
+    for (const [d] of DEPTS) { // one section per department; an empty one is hidden
+      const mine = list.filter(p => p.dept === d), grid = $('#grid-' + d);
+      $('#' + d).hidden = !mine.length;
+      grid.innerHTML = mine.map((p, i) => card(p, cat === 'all' && i === 0)).join('');
+      $('#count-' + d).textContent = `${mine.length} ${mine.length === 1 ? 'piece' : 'pieces'}`;
+      for (const c of grid.children) tilt(c, $('img', c));
+    }
   }
 
   filters.addEventListener('click', e => {
@@ -379,8 +386,8 @@ function initPiece() {
   document.title = `${p.name}, ${p.era} | The Artist Merchant`;
   const catLabel = CATS.find(([k]) => k === p.cat)[1];
   const pairs = p.pairs.map(bySlug).filter(x => x && !x.sold);
-  const more = PIECES.filter(x => x.slug !== p.slug && !x.sold && x.cat === p.cat)
-    .concat(PIECES.filter(x => x.slug !== p.slug && !x.sold && x.cat !== p.cat)).slice(0, 4);
+  const rest = PIECES.filter(x => x.slug !== p.slug && !x.sold);
+  const more = [...rest].sort((a, b) => (b.dept === p.dept) * 2 + (b.cat === p.cat) - (a.dept === p.dept) * 2 - (a.cat === p.cat)).slice(0, 4); // same section first, then same category
 
   el.innerHTML = `
     <div class="piece-top">
@@ -388,7 +395,7 @@ function initPiece() {
       <img src="${src(p)}" alt="${p.name}, front view" width="900" height="1125" style="view-transition-name:p-${p.slug}">
     </div>
     <div class="piece-info">
-      <p class="meta"><a href="index.html?c=${p.cat}#rail">${catLabel}</a> / Lot ${p.lot}</p>
+      <p class="meta"><a href="index.html#${p.dept}">${DEPTS.find(([k]) => k === p.dept)[1]}</a> / <a href="index.html?c=${p.cat}#rail">${catLabel}</a> / Lot ${p.lot}</p>
       <h1>${p.name}</h1>
       <p class="piece-price">${p.sold ? '<span class="dot"></span>Sold' : money(p.price)}</p>
 
@@ -451,6 +458,7 @@ function selfTest() {
   const before = localStorage.getItem('tam-bag');
   console.assert(new Set(PIECES.map(p => p.slug)).size === PIECES.length, 'slugs unique');
   console.assert(PIECES.every(p => p.pairs.every(bySlug)), 'pairs point at real pieces');
+  console.assert(PIECES.every(p => DEPTS.some(([k]) => k === p.dept)), "every piece is women's or men's");
   console.assert(inCat('all').findIndex(p => p.sold) >= inCat('all').filter(p => !p.sold).length, 'sold sorted last');
   bag.set([]); bag.add('leather-jacket'); bag.add('leather-jacket'); bag.add('souvenir-jacket'); bag.add('nope');
   console.assert(bag.get().length === 1 && bag.total() === 1450, 'bag: no duplicates, no sold, no unknown');

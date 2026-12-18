@@ -92,6 +92,7 @@
 
       <h2>3. The listing</h2>
       <label>Name <input id="name" maxlength="80" required></label>
+      <label>Section of the shop <select id="dept" required><option value="">Choose</option><option value="womens">Women's</option><option value="mens">Men's</option></select></label>
       <div class="two">
         <label>Category <select id="cat" required><option value="">Choose</option><option value="outerwear">Outerwear</option><option value="denim">Denim</option><option value="shirts">Shirts</option><option value="knitwear">Knitwear</option><option value="footwear">Footwear</option></select></label>
         <label>Price in euros <input id="price" type="number" inputmode="numeric" min="1" max="100000" step="1" required></label>
@@ -233,7 +234,7 @@ $('#read').addEventListener('click', async () => {
   $('#read').disabled = true; say('#read-status', 'Reading the tags. This takes about twenty seconds…');
   try {
     const { draft } = await api('/read', { photos: [pieceJpeg, ...tagJpegs] });
-    for (const k of ['name', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) $('#' + k).value = draft[k] || '';
+    for (const k of ['name', 'dept', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) $('#' + k).value = draft[k] || '';
     presetMeasures();
     $('#notes-list').replaceChildren(...(draft.check || []).map(t => Object.assign(document.createElement('li'), { textContent: t })));
     $('#notes').hidden = !(draft.check || []).length;
@@ -261,7 +262,7 @@ $('#add').addEventListener('submit', async e => {
   const measures = {};
   for (const r of document.querySelectorAll('.m-row')) if (r.children[0].value.trim() && r.children[1].value) measures[r.children[0].value.trim()] = +r.children[1].value;
   const piece = { measures, price: +$('#price').value, hero: $('#hero').checked };
-  for (const k of ['name', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) piece[k] = $('#' + k).value;
+  for (const k of ['name', 'dept', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) piece[k] = $('#' + k).value;
   $('#publish').disabled = true; say('#pub-status', 'Publishing…');
   try {
     const { piece: saved } = await api('/publish', { piece, photo: cutout });
@@ -279,7 +280,7 @@ function renderSite(pieces) {
     const li = document.createElement('li');
     const img = Object.assign(new Image(), { src: `assets/${p.slug}.${p.img || 'webp'}`, alt: '', loading: 'lazy' });
     const info = document.createElement('div');
-    info.append(Object.assign(document.createElement('strong'), { textContent: p.name }), Object.assign(document.createElement('small'), { textContent: `Lot ${p.lot}, €${p.price.toLocaleString('en-GB')}${p.sold ? ', sold' : ''}`, className: p.sold ? 'sold' : '' }));
+    info.append(Object.assign(document.createElement('strong'), { textContent: p.name }), Object.assign(document.createElement('small'), { textContent: `${p.dept === 'womens' ? "Women's" : "Men's"}, Lot ${p.lot}, €${p.price.toLocaleString('en-GB')}${p.sold ? ', sold' : ''}`, className: p.sold ? 'sold' : '' }));
     const acts = Object.assign(document.createElement('div'), { className: 'acts' });
     const act = (label, action, confirmText) => Object.assign(document.createElement('button'), { className: 'text-btn', textContent: label, onclick: async () => {
       if (confirmText && !confirm(confirmText)) return;
