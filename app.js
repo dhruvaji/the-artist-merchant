@@ -1,40 +1,40 @@
-/* Artist Merchant Attire: prototype storefront. No build step, no dependencies. */
+/* The Artist Merchant: prototype storefront. No build step, no dependencies. */
 
 const PIECES = [
-  { slug: 'leather-jacket', name: 'Horsehide motorcycle jacket', cat: 'outerwear', era: '1950s', origin: 'United States', price: 1450, lot: 'AMA-0412', fits: 'M', tagged: '40', grade: 'Very good', hero: true,
+  { slug: 'leather-jacket', name: 'Horsehide motorcycle jacket', cat: 'outerwear', era: '1950s', origin: 'United States', price: 1450, lot: 'TAM-0412', fits: 'M', tagged: '40', grade: 'Very good', hero: true,
     note: 'Grain softened and greyed along the seams. Lining replaced in the 1980s; both original zips run clean.',
     material: 'Horsehide, cotton twill lining', measures: { 'Chest, pit to pit': 54, Length: 62, Shoulder: 45, Sleeve: 63 }, pairs: ['selvedge-jeans', 'engineer-boots'] },
-  { slug: 'sashiko-jacket', name: 'Sashiko work jacket', cat: 'outerwear', era: '1980s', origin: 'Japan', price: 920, lot: 'AMA-0444', fits: 'M', tagged: 'None', grade: 'Worn in', hero: true,
+  { slug: 'sashiko-jacket', name: 'Sashiko work jacket', cat: 'outerwear', era: '1980s', origin: 'Japan', price: 920, lot: 'TAM-0444', fits: 'M', tagged: 'None', grade: 'Worn in', hero: true,
     note: 'Patched and re-stitched many times over, which is the point of it. Sound throughout.',
     material: 'Indigo-dyed cotton', measures: { 'Chest, pit to pit': 60, Length: 76, 'Sleeve, from neck': 70 }, pairs: ['selvedge-jeans', 'fatigue-shirt'] },
-  { slug: 'denim-trucker', name: 'Pleated denim trucker jacket', cat: 'denim', era: '1970s', origin: 'United States', price: 520, lot: 'AMA-0421', fits: 'M', tagged: '40', grade: 'Very good', hero: true,
+  { slug: 'denim-trucker', name: 'Pleated denim trucker jacket', cat: 'denim', era: '1970s', origin: 'United States', price: 520, lot: 'TAM-0421', fits: 'M', tagged: '40', grade: 'Very good', hero: true,
     note: 'Strong fades at the elbows and along the seams. Collar edge lightly frayed.',
     material: 'Cotton denim', measures: { 'Chest, pit to pit': 52, Length: 60, Shoulder: 44, Sleeve: 62 }, pairs: ['loop-collar-shirt', 'engineer-boots'] },
-  { slug: 'mohair-cardigan', name: 'Shaggy mohair cardigan', cat: 'knitwear', era: '1980s', origin: 'Scotland', price: 340, lot: 'AMA-0433', fits: 'M to L', tagged: 'M', grade: 'Excellent', hero: true,
+  { slug: 'mohair-cardigan', name: 'Shaggy mohair cardigan', cat: 'knitwear', era: '1980s', origin: 'Scotland', price: 340, lot: 'TAM-0433', fits: 'M to L', tagged: 'M', grade: 'Excellent', hero: true,
     note: 'No pulls, no thinning. All five buttons are original.',
     material: 'Mohair, wool, nylon', measures: { 'Chest, pit to pit': 57, Length: 66, 'Sleeve, from neck': 78 }, pairs: ['loop-collar-shirt', 'selvedge-jeans'] },
-  { slug: 'selvedge-jeans', name: 'Selvedge denim jeans', cat: 'denim', era: '1960s', origin: 'United States', price: 590, lot: 'AMA-0409', fits: 'W32 L32', tagged: 'W33 L34', grade: 'Very good', hero: true,
+  { slug: 'selvedge-jeans', name: 'Selvedge denim jeans', cat: 'denim', era: '1960s', origin: 'United States', price: 590, lot: 'TAM-0409', fits: 'W32 L32', tagged: 'W33 L34', grade: 'Very good', hero: true,
     note: 'Honeycombs behind the knees, whiskers at the lap. Crotch seam reinforced by our mender.',
     material: 'Cotton selvedge denim', measures: { Waist: 82, Rise: 30, Inseam: 81, 'Leg opening': 20 }, pairs: ['leather-jacket', 'engineer-boots'] },
-  { slug: 'chore-coat', name: 'Moleskin chore coat', cat: 'outerwear', era: '1960s', origin: 'France', price: 380, lot: 'AMA-0398', fits: 'L', tagged: '48', grade: 'Very good', hero: true,
+  { slug: 'chore-coat', name: 'Moleskin chore coat', cat: 'outerwear', era: '1960s', origin: 'France', price: 380, lot: 'TAM-0398', fits: 'L', tagged: '48', grade: 'Very good', hero: true,
     note: 'Sun-faded across the shoulders. One darned repair on the lower left pocket, done long before it reached us.',
     material: 'Cotton moleskin', measures: { 'Chest, pit to pit': 58, Length: 72, Shoulder: 47, Sleeve: 61 }, pairs: ['fatigue-shirt', 'selvedge-jeans'] },
-  { slug: 'loop-collar-shirt', name: 'Two-tone gabardine shirt', cat: 'shirts', era: '1950s', origin: 'United States', price: 260, lot: 'AMA-0428', fits: 'M', tagged: 'M', grade: 'Excellent', hero: true,
+  { slug: 'loop-collar-shirt', name: 'Two-tone gabardine shirt', cat: 'shirts', era: '1950s', origin: 'United States', price: 260, lot: 'TAM-0428', fits: 'M', tagged: 'M', grade: 'Excellent', hero: true,
     note: 'Colours strong, no fade lines. Collar loop and button intact.',
     material: 'Rayon gabardine', measures: { 'Chest, pit to pit': 55, Length: 70, Shoulder: 46, Sleeve: 24 }, pairs: ['selvedge-jeans', 'mohair-cardigan'] },
-  { slug: 'flight-jacket', name: 'Nylon flight jacket', cat: 'outerwear', era: '1990s', origin: 'United States', price: 410, lot: 'AMA-0440', fits: 'L', tagged: 'L', grade: 'Very good', hero: true,
+  { slug: 'flight-jacket', name: 'Nylon flight jacket', cat: 'outerwear', era: '1990s', origin: 'United States', price: 410, lot: 'TAM-0440', fits: 'L', tagged: 'L', grade: 'Very good', hero: true,
     note: 'A few light scuffs on the right sleeve. Knit trim is firm and the zip runs smooth.',
     material: 'Nylon shell, polyester fill', measures: { 'Chest, pit to pit': 62, Length: 64, Shoulder: 50, Sleeve: 64 }, pairs: ['fatigue-shirt', 'engineer-boots'] },
-  { slug: 'fatigue-shirt', name: 'Herringbone twill fatigue shirt', cat: 'shirts', era: '1940s', origin: 'United States', price: 290, lot: 'AMA-0377', fits: 'L', tagged: 'None', grade: 'Worn in',
+  { slug: 'fatigue-shirt', name: 'Herringbone twill fatigue shirt', cat: 'shirts', era: '1940s', origin: 'United States', price: 290, lot: 'TAM-0377', fits: 'L', tagged: 'None', grade: 'Worn in',
     note: 'Washed soft and unevenly faded. Two buttons replaced with period matches.',
     material: 'Cotton herringbone twill', measures: { 'Chest, pit to pit': 59, Length: 74, Shoulder: 48, Sleeve: 60 }, pairs: ['selvedge-jeans', 'chore-coat'] },
-  { slug: 'engineer-boots', name: 'Leather engineer boots', cat: 'footwear', era: '1970s', origin: 'United States', price: 450, lot: 'AMA-0391', fits: 'EU 43', tagged: 'US 10', grade: 'Very good',
+  { slug: 'engineer-boots', name: 'Leather engineer boots', cat: 'footwear', era: '1970s', origin: 'United States', price: 450, lot: 'TAM-0391', fits: 'EU 43', tagged: 'US 10', grade: 'Very good',
     note: 'Resoled this year. Shafts creased, leather cleaned and conditioned.',
     material: 'Leather, rubber sole', measures: { Insole: 28, 'Shaft height': 28, Heel: 4 }, pairs: ['selvedge-jeans', 'leather-jacket'] },
-  { slug: 'souvenir-jacket', name: 'Embroidered satin souvenir jacket', cat: 'outerwear', era: '1960s', origin: 'Japan', price: 780, lot: 'AMA-0352', fits: 'M', tagged: 'M', grade: 'Very good', sold: true,
+  { slug: 'souvenir-jacket', name: 'Embroidered satin souvenir jacket', cat: 'outerwear', era: '1960s', origin: 'Japan', price: 780, lot: 'TAM-0352', fits: 'M', tagged: 'M', grade: 'Very good', sold: true,
     note: 'Light fraying in the embroidery threads. Satin bright, rib trim firm.',
     material: 'Rayon satin, cotton rib', measures: { 'Chest, pit to pit': 56, Length: 61, 'Sleeve, from neck': 79 }, pairs: ['selvedge-jeans'] },
-  { slug: 'suede-western', name: 'Fringed suede western jacket', cat: 'outerwear', era: '1970s', origin: 'United States', price: 680, lot: 'AMA-0365', fits: 'S', tagged: '36', grade: 'Very good', sold: true,
+  { slug: 'suede-western', name: 'Fringed suede western jacket', cat: 'outerwear', era: '1970s', origin: 'United States', price: 680, lot: 'TAM-0365', fits: 'S', tagged: '36', grade: 'Very good', sold: true,
     note: 'Patina darkened at the cuffs and collar. All fringe present.',
     material: 'Suede, acetate lining', measures: { 'Chest, pit to pit': 49, Length: 58, Shoulder: 42, Sleeve: 60 }, pairs: ['selvedge-jeans'] },
 ];
@@ -61,10 +61,10 @@ function inCat(cat) {
 /* ---------- bag (one of each, so it is a set of slugs) ---------- */
 const bag = {
   get() {
-    try { return (JSON.parse(localStorage.getItem('ama-bag')) || []).filter(s => bySlug(s) && !bySlug(s).sold); }
+    try { return (JSON.parse(localStorage.getItem('tam-bag')) || []).filter(s => bySlug(s) && !bySlug(s).sold); }
     catch { return []; }
   },
-  set(list) { localStorage.setItem('ama-bag', JSON.stringify(list)); renderBag(); },
+  set(list) { localStorage.setItem('tam-bag', JSON.stringify(list)); renderBag(); },
   add(slug) { const l = this.get(); if (!l.includes(slug) && bySlug(slug) && !bySlug(slug).sold) this.set([...l, slug]); },
   remove(slug) { this.set(this.get().filter(s => s !== slug)); },
   total() { return this.get().reduce((sum, s) => sum + bySlug(s).price, 0); },
@@ -72,16 +72,17 @@ const bag = {
 
 /* ---------- shared chrome: header, menu, bag, footer ---------- */
 const ICON = {
-  // A, M, A as one zigzag line. Same drawing as assets/ama-mark.svg, in currentColor.
-  mark: '<svg class="mark" viewBox="0 0 174 100" aria-hidden="true"><clipPath id="mark-clip"><rect width="174" height="100"/></clipPath><g clip-path="url(#mark-clip)" fill="none" stroke="currentColor"><path d="M3 120 27 0 47 100 67 0 87 58 107 0 127 100 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/><path d="M13 68H41M133 68H161" stroke-width="7"/></g></svg>',
+  // T, then A and M as one zigzag line. Same drawing as assets/tam-mark.svg, in currentColor.
+  mark: '<svg class="mark" viewBox="0 0 174 100" aria-hidden="true"><clipPath id="mark-clip"><rect width="174" height="100"/></clipPath><g clip-path="url(#mark-clip)" fill="none" stroke="currentColor"><path d="M1 6.5H45M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g></svg>',
   menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   theme: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>',
 };
 
 // The woven label in the footer. Complete as drawn; initLabel() hides the stitching and sews it back in.
-const ZIG = 'M3 120 27 0 47 100 67 0 87 58 107 0 127 100 147 0 171 120', BARS = 'M19 68H35M139 68H155', BORDER = 'M38 24H362V226H38Z';
-const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" aria-label="Woven label reading Artist Merchant Attire">
+// one path per stroke, in the order they are sewn: the T's bar and stem, the A-M zigzag, the A's crossbar
+const TBAR = 'M1 6.5H45', STEM = 'M23 0V100', ZIG = 'M43 120 67 0 87 100 107 0 127 58 147 0 171 120', ABAR = 'M59 68H75', BORDER = 'M38 24H362V226H38Z';
+const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" aria-label="Woven label reading The Artist Merchant">
   <defs>
     <pattern id="label-weave" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="weave" y2="4"/></pattern>
     <pattern id="label-satin-h" width="6" height="2.2" patternUnits="userSpaceOnUse"><rect class="t-fill" width="6" height="2.2"/><line class="t-shade" y1="2" x2="6" y2="2"/></pattern>
@@ -91,18 +92,22 @@ const LABEL = `<svg class="label" id="label" viewBox="0 0 400 250" role="img" ar
     <mask id="label-mask-border" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="250">
       <path id="label-m-border" d="${BORDER}" fill="none" stroke="#fff" stroke-width="8" pathLength="1" stroke-dasharray="1 2"/></mask>
     <mask id="label-mask-logo" maskUnits="userSpaceOnUse" x="-10" y="-10" width="194" height="140">
+      <path id="label-m-tbar" d="${TBAR}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
+      <path id="label-m-stem" d="${STEM}" fill="none" stroke="#fff" stroke-width="13" pathLength="1" stroke-dasharray="1 2"/>
       <path id="label-m-zig" d="${ZIG}" fill="none" stroke="#fff" stroke-width="13" stroke-miterlimit="12" pathLength="1" stroke-dasharray="1 2"/>
-      <path id="label-m-bars" d="${BARS}" fill="none" stroke="#fff" stroke-width="7" pathLength="1" stroke-dasharray="1 2"/></mask>
+      <path id="label-m-abar" d="${ABAR}" fill="none" stroke="#fff" stroke-width="7" pathLength="1" stroke-dasharray="1 2"/></mask>
   </defs>
   <rect class="cloth" x="10" y="10" width="380" height="230" rx="3"/>
   <rect x="10" y="10" width="380" height="230" rx="3" fill="url(#label-weave)"/>
   <rect class="fold" x="10" y="10" width="16" height="230"/><rect class="fold" x="374" y="10" width="16" height="230"/>
   <g mask="url(#label-mask-border)"><path id="label-border" class="t-line" d="${BORDER}" fill="none" stroke-width="2.2" stroke-dasharray="7 4.5" stroke-linecap="round"/></g>
   <g transform="translate(104.5 50) scale(1.1)"><g clip-path="url(#label-flat)"><g mask="url(#label-mask-logo)">
+    <path id="label-tbar" d="${TBAR}" fill="none" stroke="url(#label-satin-v)" stroke-width="13"/>
+    <path id="label-stem" d="${STEM}" fill="none" stroke="url(#label-satin-h)" stroke-width="13"/>
     <path id="label-zig" d="${ZIG}" fill="none" stroke="url(#label-satin-h)" stroke-width="13" stroke-miterlimit="12"/>
-    <path id="label-bars" d="${BARS}" fill="none" stroke="url(#label-satin-v)" stroke-width="7"/>
+    <path id="label-abar" d="${ABAR}" fill="none" stroke="url(#label-satin-v)" stroke-width="7"/>
   </g></g></g>
-  <text id="label-text" x="200" y="204" text-anchor="middle" fill="url(#label-satin-v)" clip-path="url(#label-text-clip)">Artist Merchant Attire</text>
+  <text id="label-text" x="200" y="204" text-anchor="middle" fill="url(#label-satin-v)" clip-path="url(#label-text-clip)">The Artist Merchant</text>
   <path id="label-thread" class="t-line" fill="none" stroke-width="1.1"/>
   <g id="label-needle"><line y2="-60" stroke="#8d9299" stroke-width="2.6" stroke-linecap="round"/><line x1="-.5" y1="-3" x2="-.5" y2="-58" stroke="#eceef0" stroke-width=".8"/><ellipse cy="-54" rx=".7" ry="2.6" fill="#2c2f33"/></g>
 </svg>`;
@@ -119,9 +124,11 @@ function initLabel() {
   // [starts ms, ends ms, draw(progress 0..1) -> where the needle is]
   const steps = [
     [0, 1300, p => { sew('#label-m-border', p); return at('#label-border', p); }],
-    [1500, 4300, p => { sew('#label-m-zig', p); return at('#label-zig', p, LOGO); }],
-    [4450, 4950, p => { sew('#label-m-bars', p); return at('#label-bars', p, LOGO); }],
-    [5100, 6000, p => { textRect.setAttribute('x', tb.x - 1); textRect.setAttribute('width', (tb.width + 2) * p); return [tb.x + tb.width * p, 205]; }],
+    [1500, 1850, p => { sew('#label-m-tbar', p); return at('#label-tbar', p, LOGO); }],
+    [1950, 2450, p => { sew('#label-m-stem', p); return at('#label-stem', p, LOGO); }],
+    [2600, 4500, p => { sew('#label-m-zig', p); return at('#label-zig', p, LOGO); }],
+    [4600, 4900, p => { sew('#label-m-abar', p); return at('#label-abar', p, LOGO); }],
+    [5050, 5950, p => { textRect.setAttribute('x', tb.x - 1); textRect.setAttribute('width', (tb.width + 2) * p); return [tb.x + tb.width * p, 205]; }],
   ];
   const END = 6300;
 
@@ -159,7 +166,7 @@ function mountChrome() {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <button class="icon-btn" id="menu-open" aria-label="Open menu">${ICON.menu}</button>
-      <a class="wordmark" href="index.html" aria-label="Artist Merchant Attire, home">${ICON.mark}<span>Artist Merchant Attire</span></a>
+      <a class="wordmark" href="index.html" aria-label="The Artist Merchant, home">${ICON.mark}<span>The Artist Merchant</span></a>
       <div class="header-tools">
         <button class="icon-btn" id="theme-toggle"></button>
         <button class="bag-btn" id="bag-open">Bag <span id="bag-count"></span></button>
@@ -188,7 +195,7 @@ function mountChrome() {
       <ul class="footer-links">
         ${['Shipping', 'Returns', 'Terms', 'Privacy', 'Imprint', 'Contact'].map(l => `<li><a href="#">${l}</a></li>`).join('')}
       </ul>
-      <p class="footer-note">© 2026 Artist Merchant Attire. Prototype: prices and pieces are placeholders.</p>
+      <p class="footer-note">© 2026 The Artist Merchant. Prototype: prices and pieces are placeholders.</p>
     </footer>`);
 
   for (const d of document.querySelectorAll('dialog')) {
@@ -209,7 +216,7 @@ function mountChrome() {
     toggle.innerHTML = ICON.theme;
     toggle.setAttribute('aria-label', `Switch to ${next} theme`);
   };
-  const setTheme = t => { root.dataset.theme = t; localStorage.setItem('ama-theme', t); paintToggle(); };
+  const setTheme = t => { root.dataset.theme = t; localStorage.setItem('tam-theme', t); paintToggle(); };
   paintToggle();
   toggle.onclick = () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -406,7 +413,7 @@ function initPiece() {
       <p>It may have sold, or the link is wrong.</p><a class="btn" href="index.html#rail">See what's on the rail</a></div>`;
     return;
   }
-  document.title = `${p.name}, ${p.era} | Artist Merchant Attire`;
+  document.title = `${p.name}, ${p.era} | The Artist Merchant`;
   const catLabel = CATS.find(([k]) => k === p.cat)[1];
   const pairs = p.pairs.map(bySlug).filter(x => x && !x.sold);
   const more = PIECES.filter(x => x.slug !== p.slug && !x.sold && x.cat === p.cat)
@@ -478,7 +485,7 @@ function initPiece() {
 
 /* ---------- self-check: run with ?selftest ---------- */
 function selfTest() {
-  const before = localStorage.getItem('ama-bag');
+  const before = localStorage.getItem('tam-bag');
   console.assert(new Set(PIECES.map(p => p.slug)).size === PIECES.length, 'slugs unique');
   console.assert(PIECES.every(p => p.pairs.every(bySlug)), 'pairs point at real pieces');
   console.assert(inCat('all').findIndex(p => p.sold) >= inCat('all').filter(p => !p.sold).length, 'sold sorted last');
@@ -486,7 +493,7 @@ function selfTest() {
   console.assert(bag.get().length === 1 && bag.total() === 1450, 'bag: no duplicates, no sold, no unknown');
   bag.remove('leather-jacket');
   console.assert(bag.get().length === 0, 'bag: remove');
-  before === null ? localStorage.removeItem('ama-bag') : localStorage.setItem('ama-bag', before);
+  before === null ? localStorage.removeItem('tam-bag') : localStorage.setItem('tam-bag', before);
   renderBag();
   console.log('selftest done');
 }

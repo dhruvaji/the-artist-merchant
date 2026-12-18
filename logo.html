@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>AMA symbol | review sheet</title>
-  <link rel="icon" href="assets/ama-mark.svg" type="image/svg+xml">
+  <title>TAM symbol | The Artist Merchant</title>
+  <link rel="icon" href="assets/tam-mark.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -21,28 +21,24 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <!-- A: "Stitch". One zigzag line, four peaks: A, M, A. -->
+    <!-- "Stitch": T, then A and M as one zigzag line that shares a foot. -->
     <symbol id="mark-a" viewBox="0 0 174 100">
       <clipPath id="clip-a"><rect width="174" height="100"/></clipPath>
       <g clip-path="url(#clip-a)" fill="none" stroke="currentColor">
-        <path d="M3 120 27 0 47 100 67 0 87 58 107 0 127 100 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/>
-        <path d="M13 68H41M133 68H161" stroke-width="7"/>
+        <path d="M1 6.5H45M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/>
+        <path d="M53 68H81" stroke-width="7"/>
       </g>
-    </symbol>
-    <!-- B: "Peaks". A solid M with an A cut into each half. -->
-    <symbol id="mark-b" viewBox="0 0 120 100">
-      <path fill="currentColor" fill-rule="evenodd" d="M0 100 26 0H44L60 40 76 0H94L120 100ZM35 30.8 43.1 62H26.9ZM24.5 71H45.5L53 100H17ZM85 30.8 93.1 62H76.9ZM95.5 71H74.500L67 100H103Z"/>
     </symbol>
   </svg>
   <main class="sheet" id="sheet"></main>
   <script>
-    const marks = [['a', '0 0 174 100', 'A: Stitch (in use on the site)'], ['b', '0 0 120 100', 'B: Peaks']];
+    const marks = [['a', '0 0 174 100', 'TAM stitch mark']];
     const svg = (id, vb, attrs) => `<svg viewBox="${vb}" ${attrs}><use href="#mark-${id}"/></svg>`;
     document.getElementById('sheet').innerHTML = marks.flatMap(([id, vb, name]) => ['dark', 'light'].map(theme => `
       <section class="panel" data-theme="${theme}">
         <p class="meta">${name}</p>
-        ${svg(id, vb, `class="big" role="img" aria-label="Option ${name} on ${theme}"`)}
-        <p class="lockup">${svg(id, vb, 'aria-hidden="true"')}<span class="wordmark" style="font-size:inherit">Artist Merchant Attire</span></p>
+        ${svg(id, vb, `class="big" role="img" aria-label="${name} on ${theme}"`)}
+        <p class="lockup">${svg(id, vb, 'aria-hidden="true"')}<span class="wordmark" style="font-size:inherit">The Artist Merchant</span></p>
         <div class="sizes">${[48, 24, 16].map(h => svg(id, vb, `height="${h}" aria-hidden="true"`)).join('')}</div>
       </section>`)).join('');
   </script>
