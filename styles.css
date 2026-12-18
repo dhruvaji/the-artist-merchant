@@ -99,10 +99,16 @@ h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
 .header-tools { display: flex; justify-content: flex-end; align-items: center; gap: .25rem; }
 .bag-btn { background: none; border: 0; padding: .6rem; font-weight: 500; }
 .bag-btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+#sound-toggle[aria-pressed="true"] .snd-off, #sound-toggle[aria-pressed="false"] .snd-on { display: none; }
 .tulum-btn { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; background: none; border: 0; padding: .6rem; font-weight: 500; }
 .tulum-btn:hover span, .tulum-btn[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: .2em; }
 .tulum-btn[aria-pressed="true"] circle { fill: currentColor; }
-@media (max-width: 40rem) { .tulum-btn span { display: none; } }
+@media (max-width: 40rem) {
+  .tulum-btn span { display: none; }
+  .site-header { grid-template-columns: auto 1fr auto; }   /* four tools no longer balance the menu, so the mark sits by the menu */
+  .tulum-btn { padding: .6rem .35rem; }
+  .header-tools { gap: 0; }
+}
 
 /* ---------- drawers ---------- */
 .drawer {

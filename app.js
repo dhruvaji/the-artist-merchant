@@ -41,6 +41,7 @@ const ICON = {
   menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
   sun: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.5v2.75M12 18.75v2.75M2.5 12h2.75M18.75 12h2.75M5.3 5.3l1.95 1.95M16.75 16.75l1.95 1.95M18.7 5.3l-1.95 1.95M7.25 16.75 5.3 18.7"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="snd-on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="snd-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>',
   theme: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>',
 };
 
@@ -126,6 +127,40 @@ function initLabel() {
   seen.observe(svg);
 }
 
+/* ---------- soundtrack: off until asked for, then it follows you from page to page ---------- */
+function initSound() {
+  const btn = $('#sound-toggle'), LEVEL = .55;
+  let audio, fade;
+  const on = () => localStorage.getItem('tam-sound') === '1';
+  const paint = () => { btn.setAttribute('aria-pressed', on()); btn.setAttribute('aria-label', on() ? 'Turn the music off' : 'Turn the music on'); };
+  const ramp = (to, then) => { // phones ignore volume, so this only softens the start and stop on computers
+    clearInterval(fade);
+    fade = setInterval(() => {
+      const v = audio.volume + Math.sign(to - audio.volume) * .05;
+      audio.volume = Math.abs(to - v) < .05 ? to : Math.min(1, Math.max(0, v));
+      if (audio.volume === to) { clearInterval(fade); then?.(); }
+    }, 60);
+  };
+  const play = () => {
+    if (!audio) {
+      audio = Object.assign(new Audio('assets/soundtrack.mp3'), { loop: true, volume: 0, preload: 'auto' });
+      const at = +sessionStorage.getItem('tam-sound-t') || 0;
+      if (at) audio.addEventListener('loadedmetadata', () => { audio.currentTime = at % audio.duration; }, { once: true });
+      addEventListener('pagehide', () => sessionStorage.setItem('tam-sound-t', audio.currentTime));
+      document.addEventListener('visibilitychange', () => { if (on()) document.hidden ? audio.pause() : audio.play().catch(() => {}); });
+    }
+    return audio.play().then(() => ramp(LEVEL));
+  };
+  btn.onclick = () => {
+    localStorage.setItem('tam-sound', on() ? '0' : '1'); paint();
+    if (on()) play().catch(() => { localStorage.setItem('tam-sound', '0'); paint(); });
+    else if (audio) ramp(0, () => audio.pause());
+  };
+  paint();
+  // Already on from an earlier page: carry on. If the browser wants a tap first, start on the next one.
+  if (on()) play().catch(() => addEventListener('pointerdown', e => { if (on() && !e.target.closest('#sound-toggle')) play().catch(() => {}); }, { once: true }));
+}
+
 function mountChrome() {
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="skip" href="#main">Skip to content</a>
@@ -134,6 +169,7 @@ function mountChrome() {
       <a class="wordmark" href="index.html" aria-label="The Artist Merchant, home">${ICON.mark}<span>The Artist Merchant</span></a>
       <div class="header-tools">
         <button class="tulum-btn" id="tulum-toggle" aria-pressed="false" aria-label="Tulum version">${ICON.sun}<span>Tulum</span></button>
+        <button class="icon-btn" id="sound-toggle" aria-pressed="false">${ICON.sound}</button>
         <button class="icon-btn" id="theme-toggle"></button>
         <button class="bag-btn" id="bag-open">Bag <span id="bag-count"></span></button>
       </div>
@@ -204,6 +240,7 @@ function mountChrome() {
     document.startViewTransition(() => setTheme(next)).finished.catch(() => {}).finally(() => root.classList.remove('theming'));
   }
 
+  initSound();
   renderBag();
 }
 
