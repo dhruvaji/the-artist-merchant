@@ -242,10 +242,12 @@ h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
 /* the photo sticks only inside .piece-top, so it lets go before the "Also on the rail" line */
 .piece-top { display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(2rem, 5vw, 5rem); }
 .piece-stage {
-  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; place-items: center; perspective: 1100px;
-  background: radial-gradient(ellipse 50% 46% at 50% 52%, var(--pool), transparent 72%);
+  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); perspective: 1100px;
+  /* the row must be the stage's own height: an auto row grows to the photo's full size and pushes it below the fold */
+  display: grid; grid-template-rows: minmax(0, 1fr); place-items: start center;
+  background: radial-gradient(ellipse 50% 46% at 50% 47%, var(--pool), transparent 72%);
 }
-.piece-stage img { max-height: 88%; width: auto; filter: var(--float); transition: transform .3s var(--ease); }
+.piece-stage img { max-height: 94%; width: auto; filter: var(--float); transition: transform .3s var(--ease); }
 .piece-info { padding: clamp(2rem, 6vh, 5rem) 0 4rem; max-width: 34rem; }
 .piece-info h1 { margin-top: .75rem; font-size: clamp(2.5rem, 5vw, 4.5rem); text-wrap: balance; }
 .piece-price { margin-top: 1rem; font-size: 1.75rem; font-weight: 500; font-variant-numeric: tabular-nums; }
