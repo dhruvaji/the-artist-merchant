@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Portal | The Artist Merchant</title>
+  <link rel="icon" href="assets/tam-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 0 var(--pad) 5rem; }
+    .p-wrap { max-width: 40rem; margin: 0 auto; }
+    .p-head { display: flex; justify-content: space-between; align-items: center; min-height: var(--header-h); border-bottom: 1px solid var(--line); }
+    .p-head a { font-weight: 800; font-variation-settings: "wdth" 75; text-decoration: none; font-size: 1.15rem; }
+    h1 { font: 800 clamp(2rem, 7vw, 3rem)/1 var(--font); font-variation-settings: "wdth" 75; margin: 2.5rem 0 .75rem; }
+    h2 { font: 800 1.35rem/1.1 var(--font); font-variation-settings: "wdth" 75; margin: 2.75rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .hint { color: var(--muted); font-size: .9rem; max-width: 34rem; }
+    label { display: block; font-size: .875rem; color: var(--muted); margin-top: 1.1rem; }
+    input:not([type=checkbox]):not([type=file]), select, textarea {
+      display: block; width: 100%; min-height: 3rem; margin-top: .3rem; padding: .6rem .8rem; font: inherit; font-size: 1rem; color: var(--ink); /* 16px, or iPhones zoom in on focus */
+      background: none; border: 1px solid var(--muted); border-radius: 0;
+    }
+    select option { background: var(--ground); }
+    textarea { min-height: 5.5rem; resize: vertical; }
+    input[type=file] { display: block; width: 100%; margin-top: .5rem; font: inherit; color: var(--muted); }
+    input[type=file]::file-selector-button { font: inherit; font-weight: 600; min-height: 3rem; padding: 0 1.25rem; margin-right: 1rem; background: none; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .check { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; color: var(--ink); font-size: 1rem; }
+    .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+    .status { min-height: 1.5rem; margin-top: 1rem; font-size: .95rem; }
+    .status.bad { color: var(--dot); }
+    .cut { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+    .cut figure { margin: 0; aspect-ratio: 4 / 5; display: grid; place-items: center; border: 1px solid var(--line); }
+    .cut figure:first-child { background: #000; } .cut figure:last-child { background: #dcddd9; }
+    .cut img { max-height: 100%; }
+    .thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    .thumbs img { width: 4.5rem; height: 4.5rem; object-fit: cover; border: 1px solid var(--line); }
+    .notes { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--muted); }
+    .notes li { margin-top: .35rem; padding-left: 1rem; text-indent: -1rem; }
+    .notes li::before { content: "– "; }
+    .m-row { display: grid; grid-template-columns: 1fr 6.5rem; gap: .75rem; }
+    .tabs { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+    .tabs button { background: none; border: 0; padding: .6rem 0; min-height: 2.75rem; color: var(--muted); border-bottom: 2px solid transparent; }
+    .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--ink); }
+    .on-site li { display: grid; grid-template-columns: 3.5rem 1fr; gap: .25rem 1rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+    .on-site img { width: 3.5rem; height: 4.4rem; object-fit: contain; grid-row: span 2; }
+    .on-site small { color: var(--muted); display: block; }
+    .on-site .sold { color: var(--dot); }
+    .on-site .acts { display: flex; gap: 1.25rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="p-wrap">
+  <header class="p-head"><a href="index.html">The Artist Merchant</a><button class="text-btn" id="signout" hidden>Sign out</button></header>
+
+  <form id="signin" hidden>
+    <h1>Portal</h1>
+    <p class="hint">Add new pieces and mark pieces sold. Enter the passcode you were given.</p>
+    <label>Passcode <input type="password" id="pass" autocomplete="current-password" required></label>
+    <div class="row"><button class="btn">Sign in</button></div>
+    <p class="status" id="signin-status" role="status"></p>
+  </form>
+
+  <main id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-add" aria-selected="true">Add a piece</button>
+      <button role="tab" id="tab-site" aria-selected="false">On the site</button>
+    </div>
+
+    <form id="add" novalidate>
+      <h1>Add a piece</h1>
+      <p class="hint">Photograph the piece flat or hung against a plain wall, then its tags. Nothing is published until you press Publish.</p>
+
+      <h2>1. The piece</h2>
+      <p class="hint">One photo of the whole piece from the front. The background is removed so it floats on the site.</p>
+      <input type="file" id="f-piece" accept="image/*" aria-label="Photo of the piece">
+      <p class="status" id="cut-status" role="status"></p>
+      <div class="cut" id="cut" hidden><figure><img id="cut-dark" alt="Cutout on black"></figure><figure><img id="cut-light" alt="Cutout on light grey"></figure></div>
+
+      <h2>2. Tags and details</h2>
+      <p class="hint">Up to four photos: brand label, care label, size tag, anything that dates it.</p>
+      <input type="file" id="f-tags" accept="image/*" multiple aria-label="Photos of tags and details">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="row"><button type="button" class="btn" id="read" disabled>Read the tags</button></div>
+      <p class="status" id="read-status" role="status"></p>
+      <div class="notes" id="notes" hidden><strong>Check before you publish</strong><ul id="notes-list"></ul></div>
+
+      <h2>3. The listing</h2>
+      <label>Name <input id="name" maxlength="80" required></label>
+      <div class="two">
+        <label>Category <select id="cat" required><option value="">Choose</option><option value="outerwear">Outerwear</option><option value="denim">Denim</option><option value="shirts">Shirts</option><option value="knitwear">Knitwear</option><option value="footwear">Footwear</option></select></label>
+        <label>Price in euros <input id="price" type="number" inputmode="numeric" min="1" max="100000" step="1" required></label>
+        <label>Era <input id="era" maxlength="20" placeholder="1970s" required></label>
+        <label>Made in <input id="origin" maxlength="40" required></label>
+        <label>Size on the tag <input id="tagged" maxlength="20" placeholder="None"></label>
+        <label>Fits <input id="fits" maxlength="20" placeholder="M" required></label>
+      </div>
+      <label>Material <input id="material" maxlength="120" required></label>
+      <label>Condition <select id="grade" required><option value="">Choose</option><option>Deadstock</option><option>Excellent</option><option>Very good</option><option>Worn in</option></select></label>
+      <label>Condition note <textarea id="note" maxlength="400" required></textarea></label>
+
+      <h2>4. Measured flat, in centimetres</h2>
+      <p class="hint">Leave a row empty if it does not apply.</p>
+      <div id="measures"></div>
+      <datalist id="m-names"><option>Chest, pit to pit</option><option>Length</option><option>Shoulder</option><option>Sleeve</option><option>Sleeve, from neck</option><option>Waist</option><option>Rise</option><option>Inseam</option><option>Leg opening</option><option>Insole</option><option>Shaft height</option><option>Heel</option></datalist>
+
+      <label class="check"><input type="checkbox" id="hero"> Show it on the home page rail</label>
+      <div class="row"><button class="btn" id="publish">Publish</button></div>
+      <p class="status" id="pub-status" role="status"></p>
+    </form>
+
+    <section id="site" hidden>
+      <h1>On the site</h1>
+      <p class="hint">Changes reach the site in about a minute.</p>
+      <p class="status" id="site-status" role="status"></p>
+      <ul class="on-site" id="site-list"></ul>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+// The portal talks to the back end in worker/. Its address goes here after the Worker is deployed.
+const DEPLOYED_API = '';
+const local = new URLSearchParams(location.search).get('api'); // local testing only: never accept another host from a link
+const API = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(local || '') ? local : DEPLOYED_API;
+
+const $ = s => document.querySelector(s);
+const say = (id, msg, bad = false) => { const el = $(id); el.textContent = msg; el.classList.toggle('bad', bad); };
+let pass = localStorage.getItem('tam-portal-pass') || '';
+let cutout = null, pieceJpeg = null, tagJpegs = [];
+
+async function api(path, body) {
+  if (!API) throw new Error('The portal is not connected yet.');
+  const r = await fetch(API + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body), headers: { authorization: 'Bearer ' + pass } })
+    .catch(() => { throw new Error('Could not reach the server. Check your connection and try again.'); });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { signOut(); throw new Error('Wrong passcode.'); }
+  if (!r.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+  return data;
+}
+
+/* ---------- sign in ---------- */
+function signOut() { pass = ''; localStorage.removeItem('tam-portal-pass'); $('#app').hidden = $('#signout').hidden = true; $('#signin').hidden = false; }
+async function enter() {
+  const { pieces } = await api('/pieces');
+  localStorage.setItem('tam-portal-pass', pass);
+  $('#signin').hidden = true; $('#app').hidden = $('#signout').hidden = false;
+  renderSite(pieces);
+}
+$('#signin').addEventListener('submit', async e => {
+  e.preventDefault(); pass = $('#pass').value; say('#signin-status', 'Signing in…');
+  try { await enter(); say('#signin-status', ''); $('#pass').value = ''; } catch (err) { say('#signin-status', err.message, true); }
+});
+$('#signout').addEventListener('click', signOut);
+if (pass) enter().catch(() => signOut()); else $('#signin').hidden = false;
+
+/* ---------- tabs ---------- */
+for (const [tab, panel] of [['#tab-add', '#add'], ['#tab-site', '#site']]) $(tab).addEventListener('click', () => {
+  for (const [t, p] of [['#tab-add', '#add'], ['#tab-site', '#site']]) { $(t).setAttribute('aria-selected', t === tab); $(p).hidden = p !== panel; }
+  if (panel === '#site') refreshSite();
+});
+
+/* ---------- photos ---------- */
+async function draw(file, max) { // phone photos are huge and often rotated: shrink and straighten first
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+const b64 = dataUrl => dataUrl.slice(dataUrl.indexOf(',') + 1);
+const blobB64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(b64(r.result)); r.readAsDataURL(blob); });
+
+let segmenter;
+async function removeBackground(canvas) {
+  if (!segmenter) {
+    const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
+    const model = 'onnx-community/ormbg-ONNX'; // Apache-2.0; about 90 MB, downloaded once and then kept by the browser
+    segmenter = await (navigator.gpu ? pipeline('background-removal', model, { device: 'webgpu', dtype: 'fp16' }) : Promise.reject())
+      .catch(() => { say('#cut-status', 'Removing the background. This device is slow at it: allow a minute or two.'); return pipeline('background-removal', model, { device: 'wasm', dtype: 'int8' }); });
+  }
+  const out = await segmenter(canvas.toDataURL('image/jpeg', .92));
+  return (Array.isArray(out) ? out[0] : out).toCanvas();
+}
+
+// Same framing as the photos already on the site: a 4:5 frame with the piece centred inside 84% x 74% of it.
+function frame(src, W = 896, H = 1120) {
+  const { data, width, height } = src.getContext('2d').getImageData(0, 0, src.width, src.height);
+  let x0 = width, y0 = height, x1 = -1, y1 = -1;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) throw new Error('Nothing was left after removing the background. Try a photo with a plainer wall.');
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min(W * .84 / w, H * .74 / h);
+  const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  c.getContext('2d').drawImage(src, x0, y0, w, h, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k);
+  return c;
+}
+
+$('#f-piece').addEventListener('change', async e => {
+  const file = e.target.files[0]; cutout = pieceJpeg = null; $('#cut').hidden = true; updateRead();
+  if (!file) return;
+  try {
+    say('#cut-status', 'Removing the background…');
+    const photo = await draw(file, 1600);
+    pieceJpeg = b64((await draw(file, 1280)).toDataURL('image/jpeg', .82));
+    let framed = frame(await removeBackground(photo));
+    let blob = await new Promise(r => framed.toBlob(r, 'image/webp', .9));
+    if (blob.type !== 'image/webp') { framed = frame(framed, 640, 800); blob = await new Promise(r => framed.toBlob(r, 'image/png')); } // Safari cannot write WebP
+    cutout = await blobB64(blob);
+    $('#cut-dark').src = $('#cut-light').src = URL.createObjectURL(blob); $('#cut').hidden = false;
+    say('#cut-status', 'This is how it will look on the site, dark and light. If the edge looks wrong, retake it against a plainer wall.');
+  } catch (err) { say('#cut-status', err.message || 'The background could not be removed on this device. Try a laptop, or a different photo.', true); }
+  updateRead();
+});
+
+$('#f-tags').addEventListener('change', async e => {
+  const files = [...e.target.files].slice(0, 4); tagJpegs = []; $('#thumbs').replaceChildren();
+  for (const f of files) {
+    const url = (await draw(f, 1280)).toDataURL('image/jpeg', .82);
+    tagJpegs.push(b64(url)); $('#thumbs').append(Object.assign(new Image(), { src: url, alt: 'Tag photo' }));
+  }
+  if (e.target.files.length > 4) say('#read-status', 'Only the first four tag photos are used.');
+  updateRead();
+});
+const updateRead = () => { $('#read').disabled = !pieceJpeg; };
+
+/* ---------- read the tags ---------- */
+$('#read').addEventListener('click', async () => {
+  $('#read').disabled = true; say('#read-status', 'Reading the tags. This takes about twenty seconds…');
+  try {
+    const { draft } = await api('/read', { photos: [pieceJpeg, ...tagJpegs] });
+    for (const k of ['name', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) $('#' + k).value = draft[k] || '';
+    presetMeasures();
+    $('#notes-list').replaceChildren(...(draft.check || []).map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    $('#notes').hidden = !(draft.check || []).length;
+    say('#read-status', 'Drafted. Check every field, then add the price and measurements.');
+  } catch (err) { say('#read-status', err.message, true); }
+  updateRead();
+});
+
+/* ---------- measurements ---------- */
+const PRESET = { footwear: ['Insole', 'Shaft height', 'Heel', ''], other: ['Chest, pit to pit', 'Length', 'Shoulder', 'Sleeve'] };
+function presetMeasures() {
+  const rows = [...document.querySelectorAll('.m-row')];
+  if (rows.some(r => r.children[1].value)) return; // never overwrite numbers already typed
+  const names = PRESET[$('#cat').value] || PRESET.other;
+  $('#measures').innerHTML = names.map((n, i) => `<div class="m-row"><input list="m-names" aria-label="Measurement ${i + 1} name" maxlength="30"><input type="number" inputmode="decimal" min="1" max="399" step="0.5" aria-label="Measurement ${i + 1} in centimetres" placeholder="cm"></div>`).join('');
+  document.querySelectorAll('.m-row').forEach((r, i) => { r.children[0].value = names[i]; });
+}
+$('#cat').addEventListener('change', presetMeasures); presetMeasures();
+
+/* ---------- publish ---------- */
+$('#add').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!cutout) return say('#pub-status', 'Add the photo of the piece first.', true);
+  if (!e.target.reportValidity()) return;
+  const measures = {};
+  for (const r of document.querySelectorAll('.m-row')) if (r.children[0].value.trim() && r.children[1].value) measures[r.children[0].value.trim()] = +r.children[1].value;
+  const piece = { measures, price: +$('#price').value, hero: $('#hero').checked };
+  for (const k of ['name', 'cat', 'era', 'origin', 'material', 'tagged', 'fits', 'grade', 'note']) piece[k] = $('#' + k).value;
+  $('#publish').disabled = true; say('#pub-status', 'Publishing…');
+  try {
+    const { piece: saved } = await api('/publish', { piece, photo: cutout });
+    e.target.reset(); cutout = pieceJpeg = null; tagJpegs = []; $('#cut').hidden = $('#notes').hidden = true; $('#thumbs').replaceChildren(); presetMeasures(); updateRead();
+    for (const id of ['#cut-status', '#read-status']) say(id, '');
+    $('#pub-status').innerHTML = ''; $('#pub-status').classList.remove('bad');
+    $('#pub-status').append(`Published as Lot ${saved.lot}. It will be on the site in about a minute: `, Object.assign(document.createElement('a'), { href: 'product.html?p=' + saved.slug, target: '_blank', textContent: saved.name }));
+  } catch (err) { say('#pub-status', err.message, true); }
+  $('#publish').disabled = false;
+});
+
+/* ---------- on the site ---------- */
+function renderSite(pieces) {
+  $('#site-list').replaceChildren(...pieces.map(p => {
+    const li = document.createElement('li');
+    const img = Object.assign(new Image(), { src: `assets/${p.slug}.${p.img || 'webp'}`, alt: '', loading: 'lazy' });
+    const info = document.createElement('div');
+    info.append(Object.assign(document.createElement('strong'), { textContent: p.name }), Object.assign(document.createElement('small'), { textContent: `Lot ${p.lot}, €${p.price.toLocaleString('en-GB')}${p.sold ? ', sold' : ''}`, className: p.sold ? 'sold' : '' }));
+    const acts = Object.assign(document.createElement('div'), { className: 'acts' });
+    const act = (label, action, confirmText) => Object.assign(document.createElement('button'), { className: 'text-btn', textContent: label, onclick: async () => {
+      if (confirmText && !confirm(confirmText)) return;
+      say('#site-status', 'Saving…');
+      try { await api('/update', { slug: p.slug, action }); await refreshSite(); say('#site-status', 'Saved.'); } catch (err) { say('#site-status', err.message, true); }
+    } });
+    acts.append(p.sold ? act('Mark available', 'available') : act('Mark sold', 'sold'), act('Remove', 'remove', `Remove "${p.name}" from the site? This cannot be undone here.`));
+    li.append(img, info, acts);
+    return li;
+  }));
+}
+async function refreshSite() { try { renderSite((await api('/pieces')).pieces); } catch (err) { say('#site-status', err.message, true); } }
+</script>
+</body>
+</html>

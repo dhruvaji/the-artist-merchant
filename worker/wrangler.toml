@@ -1,0 +1,12 @@
+name = "tam-portal"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_REPO = "dhruva-san/artist-merchant-attire"
+ALLOWED_ORIGINS = "https://dhruva-san.github.io,http://localhost:4510"
+
+# Secrets (never in this file). Set each one from your own terminal:
+#   npx wrangler secret put PORTAL_PASSCODE     a long random passphrase for Frank, 16+ characters
+#   npx wrangler secret put ANTHROPIC_API_KEY   a Claude API key from platform.claude.com
+#   npx wrangler secret put GITHUB_TOKEN        a fine-grained token: this repository only, Contents read and write
