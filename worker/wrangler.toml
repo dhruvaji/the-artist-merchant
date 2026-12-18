@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-GITHUB_REPO = "dhruvaji/artist-merchant-attire"
+GITHUB_REPO = "dhruvaji/the-artist-merchant"
 ALLOWED_ORIGINS = "https://dhruvaji.github.io,http://localhost:4510"
 
 # Secrets (never in this file). Set each one from your own terminal:
