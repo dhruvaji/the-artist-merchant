@@ -21,18 +21,32 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <!-- "Stitch": T, then A and M as one zigzag line that shares a foot. -->
+    <!-- now: the T stands apart -->
+    <symbol id="mark-now" viewBox="0 0 174 100">
+      <clipPath id="clip-now"><rect width="174" height="100"/></clipPath>
+      <g clip-path="url(#clip-now)" fill="none" stroke="currentColor"><path d="M1 6.5H45M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g>
+    </symbol>
+    <!-- A: the T's bar runs on into the A's peak, then the same line zigzags through A and M -->
     <symbol id="mark-a" viewBox="0 0 174 100">
       <clipPath id="clip-a"><rect width="174" height="100"/></clipPath>
-      <g clip-path="url(#clip-a)" fill="none" stroke="currentColor">
-        <path d="M1 6.5H45M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/>
-        <path d="M53 68H81" stroke-width="7"/>
+      <g clip-path="url(#clip-a)" fill="none" stroke="currentColor"><path d="M1 6.5H68.3L87 100 107 0 127 58 147 0 171 120M23 0V120M67 0 43 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g>
+    </symbol>
+    <!-- B: the T's bar is a rail the A and M hang from -->
+    <symbol id="mark-b" viewBox="0 0 174 100">
+      <clipPath id="clip-b"><rect width="174" height="100"/></clipPath>
+      <g clip-path="url(#clip-b)" fill="none" stroke="currentColor"><path d="M1 6.5H173M23 0V120M43 120 67 0 87 100 107 0 127 58 147 0 171 120" stroke-width="13" stroke-miterlimit="12"/><path d="M53 68H81" stroke-width="7"/></g>
+    </symbol>
+    <!-- C: written by hand as one thread line -->
+    <symbol id="mark-c" viewBox="0 0 174 110">
+      <g fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 100 33 22 7 27 77 9 93 100 109 14 123 62 139 10 157 102"/>
+        <path d="M75 11 56 100M60 68 90 63"/>
       </g>
     </symbol>
   </svg>
   <main class="sheet" id="sheet"></main>
   <script>
-    const marks = [['a', '0 0 174 100', 'TAM stitch mark']];
+    const marks = [['now', '0 0 174 100', 'Now: the T stands apart'], ['a', '0 0 174 100', 'A: Joined'], ['b', '0 0 174 100', 'B: On the rail'], ['c', '0 0 174 110', 'C: By hand']];
     const svg = (id, vb, attrs) => `<svg viewBox="${vb}" ${attrs}><use href="#mark-${id}"/></svg>`;
     document.getElementById('sheet').innerHTML = marks.flatMap(([id, vb, name]) => ['dark', 'light'].map(theme => `
       <section class="panel" data-theme="${theme}">
